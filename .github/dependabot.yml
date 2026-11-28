@@ -1,0 +1,16 @@
+# Dependabot version updates (capstone T2). On a fork, enable them once:
+# Settings -> Advanced Security -> Dependabot version updates -> Enable.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /api
+    schedule:
+      interval: weekly
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+  - package-ecosystem: docker
+    directories: ["/api", "/web"]
+    schedule:
+      interval: weekly
