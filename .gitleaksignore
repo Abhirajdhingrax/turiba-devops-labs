@@ -1,0 +1,5 @@
+# False positives (gitleaks rule generic-api-key): a 40-character commit SHA used as a
+# container image tag in the course's own files (lab07, lab08, lab09), not a secret.
+b08e0c5c233876c6313bb577400167a8a61fe184:lab09-package-it/check.py:generic-api-key:45
+5ce4dcbf6f2d7aadea4dda3476375d6114aa0067:lab08-run-the-whole-app/check.py:generic-api-key:40
+be02709c87549659aaa545d8b54587afe008848a:lab07-run-it-on-a-cluster/README.md:generic-api-key:237
