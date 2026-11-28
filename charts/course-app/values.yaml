@@ -1,5 +1,5 @@
 api:
   image:
-    repository: ghcr.io/martinsturiba/turiba-devops-labs/api
-    tag: "0.2.0"
+    repository: ghcr.io/abhirajdhingrax/turiba-devops-labs/api   # my own release image, built by release.yml
+    tag: "1.0.0"                                                 # release v1.0.0. Never latest
   replicas: 3
