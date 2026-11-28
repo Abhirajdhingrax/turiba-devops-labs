@@ -117,6 +117,7 @@ Every change starts on a branch and reaches `main` only through a pull request, 
 | `.github/workflows/ci.yml` | CI on every PR and on `main`: `lint`, `unit`, `integration`, `image` (smoke test, Trivy, push from `main`), `gitleaks` |
 | `.github/workflows/release.yml` | On a `v*` tag: the `amd64` + `arm64` image on GHCR and the GitHub Release (Lab 6) |
 | `.github/dependabot.yml` | Weekly update PRs for `npm` (`/api`), `github-actions` and `docker` |
+| `.gitleaksignore` | Three gitleaks false positives: a 40-character commit SHA used as an image tag in the course files, not a secret |
 | `charts/course-app/` | The Helm chart: API and PostgreSQL Deployments, Services, ConfigMap `app-config`, PVC `db-data`, probes and resources (Missions 7–9) |
 | `lab1/` … `lab9/` | My mission write-ups |
 
@@ -133,7 +134,7 @@ I claim **Minimum (M1–M7), plus the Target item T2** (the security gates). I d
 | M3 · CI | [ci.yml](https://github.com/Abhirajdhingrax/turiba-devops-labs/blob/main/.github/workflows/ci.yml) · [a green ci run on `main`](https://github.com/Abhirajdhingrax/turiba-devops-labs/actions/runs/46168393127) · [PR #21](https://github.com/Abhirajdhingrax/turiba-devops-labs/pull/21) |
 | M4 · Release 1.0.0 | [Release v1.0.0](https://github.com/Abhirajdhingrax/turiba-devops-labs/releases/tag/v1.0.0) · [the release run](https://github.com/Abhirajdhingrax/turiba-devops-labs/actions/runs/46168627160) · [the image on GHCR](https://github.com/Abhirajdhingrax/turiba-devops-labs/pkgs/container/turiba-devops-labs%2Fapi) (public, `amd64` and `arm64`) |
 | M5 · Kubernetes with Helm | [values.yaml, `tag: "1.0.0"`](https://github.com/Abhirajdhingrax/turiba-devops-labs/blob/main/charts/course-app/values.yaml) · [PR #22](https://github.com/Abhirajdhingrax/turiba-devops-labs/pull/22) · install, the data test, upgrade and rollback in `## Run it from zero` · [lab9/README.md](https://github.com/Abhirajdhingrax/turiba-devops-labs/blob/main/lab9/README.md) |
-| M6 · No secrets in Git | [gitleaks over the whole history](https://github.com/Abhirajdhingrax/turiba-devops-labs/actions/runs/46169077957) (started by hand with `workflow_dispatch`) — see `## Known issues` |
+| M6 · No secrets in Git | [gitleaks over the whole history](https://github.com/Abhirajdhingrax/turiba-devops-labs/actions/runs/46170197076) (started by hand with `workflow_dispatch`) |
 | M7 · This file | `## Run it from zero` tested on 28 Nov 2026 in a new folder |
 | T2 · gitleaks | [ci.yml, job `gitleaks`](https://github.com/Abhirajdhingrax/turiba-devops-labs/blob/main/.github/workflows/ci.yml) · required in the [ruleset on `main`](https://github.com/Abhirajdhingrax/turiba-devops-labs/rules/26046375) |
 | T2 · Trivy | [ci.yml, the step "Trivy scan of the image"](https://github.com/Abhirajdhingrax/turiba-devops-labs/blob/main/.github/workflows/ci.yml) runs before the push and fails on fixable CRITICAL · [a run where it passed](https://github.com/Abhirajdhingrax/turiba-devops-labs/actions/runs/46168393127) |
@@ -157,7 +158,6 @@ The three faults I think are most likely on my cluster, and the command that sho
 - **The `web` front end runs only in Compose,** not on the cluster (the brief makes it optional).
 - **`.github/workflows/lab05-graph.yml`** still uses version tags. It is a course file, and rule 5 says not to change course files; all my own workflows are pinned to SHAs.
 - **Dependabot:** `dependabot.yml` is on `main`, but no Dependabot PR had arrived when I wrote this, so none is handled yet.
-- **gitleaks over the whole history** did not pass in [this run](https://github.com/Abhirajdhingrax/turiba-devops-labs/actions/runs/46169077957). I will read its report and, if it found a real secret, rotate it first and then remove it.
 - **Missions 5 and 6** (CI and the release workflow) were finished late, as part of this capstone.
 
 ## AI use
